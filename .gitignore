@@ -16,3 +16,5 @@ dist
 next-env.d.ts
 .tsbuildinfo
 *.tsbuildinfo
+
+data/*.jsonl
