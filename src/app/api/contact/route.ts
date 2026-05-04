@@ -1,8 +1,6 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const TIER_LABELS: Record<string, string> = {
   start: "Start — €499/mo",
   grow: "Grow — €999/mo",
@@ -11,6 +9,7 @@ const TIER_LABELS: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const { name, company, email, tier, challenge } = await req.json();
 
