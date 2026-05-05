@@ -6,6 +6,8 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { getLocale } from "@/lib/locale";
+import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -21,147 +23,11 @@ const cardBorder = {
   animationSpeed: 9,
 } as const;
 
-const platformPlans = [
-  {
-    tier: "Free",
-    price: "€0",
-    period: "forever",
-    description: "Explore what specialist AI looks like before committing.",
-    items: [
-      "3 agents (Strategy, Content, Marketing)",
-      "25 messages per month",
-      "BusinessProfile — 3 fields",
-      "Decisions Log — 5 entries",
-    ],
-    cta: "Join waitlist",
-    href: "/waitlist",
-    highlight: false,
-  },
-  {
-    tier: "Pro",
-    price: "€29",
-    period: "/mo",
-    description: "The full workspace for founders who want results now.",
-    items: [
-      "All 5 specialist agents",
-      "Unlimited messages",
-      "Full BusinessProfile + file uploads",
-      "Unlimited Decisions Log",
-      "Cross-agent memory",
-      "Output export",
-    ],
-    cta: "Join waitlist",
-    href: "/waitlist",
-    highlight: true,
-    badge: "Most popular",
-  },
-  {
-    tier: "Builder",
-    price: "€99",
-    period: "/mo",
-    description: "For power users and teams that want full platform depth.",
-    items: [
-      "Everything in Pro",
-      "Advanced model (Opus equivalent)",
-      "ELVQ Flow automations",
-      "API access",
-      "Unlimited workspaces",
-      "Priority support",
-    ],
-    cta: "Join waitlist",
-    href: "/waitlist",
-    highlight: false,
-  },
-];
+export default async function PricingPage() {
+  const locale = await getLocale();
+  const tr = t(locale);
+  const pr = tr.pricing;
 
-const agencyTiers = [
-  {
-    name: "Start",
-    price: "€499",
-    period: "/mo",
-    tagline: "Momentum without overhead.",
-    description:
-      "For founders who need consistent marketing output and a strategic sounding board — without spending hours executing it themselves.",
-    items: [
-      "Monthly strategy session (60 min)",
-      "8 LinkedIn posts per month",
-      "LinkedIn profile optimisation",
-      "Quarterly funnel audit",
-      "Pro platform access included",
-    ],
-    cta: "Book a discovery call",
-    href: "/contact",
-    highlight: false,
-  },
-  {
-    name: "Grow",
-    price: "€999",
-    period: "/mo",
-    tagline: "Full-stack growth execution.",
-    description:
-      "For businesses that want a dedicated growth partner handling strategy, content, and conversion — end to end.",
-    items: [
-      "Everything in Start",
-      "Weekly execution sprints",
-      "Email sequence copywriting",
-      "Paid channel strategy",
-      "Landing page optimisation",
-      "Monthly performance report",
-    ],
-    cta: "Book a discovery call",
-    href: "/contact",
-    highlight: true,
-    badge: "Most chosen",
-  },
-  {
-    name: "Scale",
-    price: "€2,250",
-    period: "+/mo",
-    tagline: "A senior growth function, on retainer.",
-    description:
-      "For companies that need strategy, execution, and systems at the level of a full-time hire — without the fixed overhead.",
-    items: [
-      "Everything in Grow",
-      "Dedicated growth strategist",
-      "AI automation builds",
-      "Website design & development",
-      "Custom dashboard and reporting",
-      "Monthly board-level review",
-    ],
-    cta: "Book a discovery call",
-    href: "/contact",
-    highlight: false,
-  },
-];
-
-const faq = [
-  {
-    q: "What's the difference between the platform and the agency?",
-    a: "The platform is a DIY AI workspace — you use it yourself to run strategy sessions, create content, and manage decisions. The agency is done-for-you: we execute your growth strategy for you, using the same platform as our infrastructure.",
-  },
-  {
-    q: "Can I use both?",
-    a: "Yes, and many clients do. Every agency retainer includes Pro platform access, so if you start with the agency, you already have the full workspace. Some clients start on the platform independently, then add agency support as they grow.",
-  },
-  {
-    q: "Which option is better for an early-stage founder?",
-    a: "If you have the time and want to stay hands-on with your strategy and content, start with the platform (Pro at €29/mo). If you're already stretched and need output flowing without your involvement, the agency Start tier (€499/mo) is designed for that.",
-  },
-  {
-    q: "Is there a contract or minimum commitment on the agency?",
-    a: "Month-to-month by default. There's no lock-in. We operate on rolling retainers — you can upgrade, downgrade, or cancel with 30 days' notice.",
-  },
-  {
-    q: "When does the platform launch publicly?",
-    a: "We're in early access. Join the waitlist and you'll get access before public launch — along with founding pricing, which is locked in for as long as you stay subscribed.",
-  },
-  {
-    q: "Is the agency only for Dutch companies?",
-    a: "Currently yes — our agency work is focused on NL-based founders, coaches, and professional service firms. The platform is available globally.",
-  },
-];
-
-export default function PricingPage() {
   return (
     <main>
       {/* ─── Hero ─── */}
@@ -169,19 +35,17 @@ export default function PricingPage() {
         <Container>
           <div className="flex flex-col gap-8 max-w-[58ch]">
             <Reveal>
-              <Eyebrow>Pricing</Eyebrow>
+              <Eyebrow>{pr.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={0.05}>
               <h1 className="text-4xl font-medium tracking-tighter text-fg md:text-5xl">
-                Two ways to grow.<br />
-                <span className="text-fg-secondary">One right fit for you.</span>
+                {pr.headline}<br />
+                <span className="text-fg-secondary">{pr.headlineMuted}</span>
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-base text-fg-secondary leading-relaxed">
-                Use the platform yourself and stay in control — or hand growth
-                execution to the agency and focus on your business. Both
-                options run on the same infrastructure.
+                {pr.subheadline}
               </p>
             </Reveal>
           </div>
@@ -197,25 +61,13 @@ export default function PricingPage() {
               <div className="flex flex-col gap-5 rounded-xl border border-border bg-bg-elevated p-7">
                 <div className="flex flex-col gap-1.5">
                   <span className="font-mono text-xs uppercase tracking-[0.15em] text-fg-subtle">
-                    Platform — DIY
+                    {pr.whichPath.diy.label}
                   </span>
-                  <h2 className="text-lg font-medium text-fg">
-                    You run it yourself.
-                  </h2>
+                  <h2 className="text-lg font-medium text-fg">{pr.whichPath.diy.heading}</h2>
                 </div>
-                <p className="text-sm text-fg-secondary leading-relaxed">
-                  Log in, run strategy sessions, generate content, manage
-                  decisions. Five specialist agents with full context about
-                  your business — available any time, no scheduling required.
-                </p>
+                <p className="text-sm text-fg-secondary leading-relaxed">{pr.whichPath.diy.p}</p>
                 <ul className="flex flex-col gap-2.5">
-                  {[
-                    "You have time to engage with strategy and content",
-                    "You want to stay hands-on with the output",
-                    "You're comfortable directing AI tools yourself",
-                    "You want the lowest monthly cost",
-                    "You're testing the water before committing more",
-                  ].map((item) => (
+                  {pr.whichPath.diy.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-fg-secondary">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                       {item}
@@ -223,7 +75,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-2">
-                  <p className="text-xs text-fg-subtle">From €0 — upgrades to €29/mo</p>
+                  <p className="text-xs text-fg-subtle">{pr.whichPath.diy.from}</p>
                 </div>
               </div>
 
@@ -231,26 +83,13 @@ export default function PricingPage() {
               <BorderRotate {...cardBorder} className="p-7 flex flex-col gap-5">
                 <div className="flex flex-col gap-1.5">
                   <span className="font-mono text-xs uppercase tracking-[0.15em] text-accent">
-                    Agency — Done for you
+                    {pr.whichPath.dfy.label}
                   </span>
-                  <h2 className="text-lg font-medium text-fg">
-                    We run it for you.
-                  </h2>
+                  <h2 className="text-lg font-medium text-fg">{pr.whichPath.dfy.heading}</h2>
                 </div>
-                <p className="text-sm text-fg-secondary leading-relaxed">
-                  We take strategy and execution off your plate. You review,
-                  approve, and focus on your clients and product. Every output
-                  is informed by your BusinessProfile — not built from scratch
-                  each time.
-                </p>
+                <p className="text-sm text-fg-secondary leading-relaxed">{pr.whichPath.dfy.p}</p>
                 <ul className="flex flex-col gap-2.5">
-                  {[
-                    "You're too busy to do marketing consistently yourself",
-                    "You've tried content before and it never stuck",
-                    "You want a strategic partner, not just a tool",
-                    "You need results within weeks, not months of learning",
-                    "You want accountability built into the engagement",
-                  ].map((item) => (
+                  {pr.whichPath.dfy.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-fg-secondary">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                       {item}
@@ -258,7 +97,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-2">
-                  <p className="text-xs text-fg-subtle">From €499/mo · Pro platform included</p>
+                  <p className="text-xs text-fg-subtle">{pr.whichPath.dfy.from}</p>
                 </div>
               </BorderRotate>
             </div>
@@ -272,23 +111,22 @@ export default function PricingPage() {
           <div className="flex flex-col gap-10">
             <Reveal>
               <div className="flex flex-col gap-2">
-                <Eyebrow>Platform</Eyebrow>
+                <Eyebrow>{pr.platformSection.eyebrow}</Eyebrow>
                 <h2 className="text-2xl font-medium tracking-tight text-fg">
-                  Use ELVQ yourself.
+                  {pr.platformSection.heading}
                 </h2>
                 <p className="text-sm text-fg-secondary max-w-[52ch]">
-                  Five specialist agents that know your business. Start free —
-                  no credit card required. Waitlist members get founding pricing.
+                  {pr.platformSection.subheading}
                 </p>
               </div>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {platformPlans.map((plan, i) => (
+              {pr.platformSection.plans.map((plan, i) => (
                 <Reveal key={plan.tier} delay={i * 0.07}>
                   {plan.highlight ? (
                     <BorderRotate {...cardBorder} className="p-6 h-full flex flex-col gap-5 relative">
-                      {plan.badge && (
+                      {"badge" in plan && plan.badge && (
                         <span className="absolute -top-3 left-5 inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-xs font-medium text-bg">
                           {plan.badge}
                         </span>
@@ -325,24 +163,22 @@ export default function PricingPage() {
           <div className="flex flex-col gap-10">
             <Reveal>
               <div className="flex flex-col gap-2">
-                <Eyebrow>Agency</Eyebrow>
+                <Eyebrow>{pr.agencySection.eyebrow}</Eyebrow>
                 <h2 className="text-2xl font-medium tracking-tight text-fg">
-                  We run your growth.
+                  {pr.agencySection.heading}
                 </h2>
                 <p className="text-sm text-fg-secondary max-w-[52ch]">
-                  Done-for-you execution for NL founders and professional
-                  service firms. Month-to-month, cancel anytime. All retainers
-                  include Pro platform access.
+                  {pr.agencySection.subheading}
                 </p>
               </div>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {agencyTiers.map((tier, i) => (
+              {pr.agencySection.tiers.map((tier, i) => (
                 <Reveal key={tier.name} delay={i * 0.07}>
                   {tier.highlight ? (
                     <BorderRotate {...cardBorder} className="p-6 h-full flex flex-col gap-5 relative">
-                      {tier.badge && (
+                      {"badge" in tier && tier.badge && (
                         <span className="absolute -top-3 left-5 inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-xs font-medium text-bg">
                           {tier.badge}
                         </span>
@@ -371,9 +207,7 @@ export default function PricingPage() {
             </div>
 
             <Reveal delay={0.1}>
-              <p className="text-xs text-fg-subtle text-center">
-                All agency retainers are month-to-month. 30-day cancellation notice. NL-based clients only.
-              </p>
+              <p className="text-xs text-fg-subtle text-center">{pr.agencySection.note}</p>
             </Reveal>
           </div>
         </Container>
@@ -385,25 +219,18 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.6fr] md:gap-20">
             <Reveal>
               <div className="flex flex-col gap-3 md:sticky md:top-28">
-                <Eyebrow>FAQ</Eyebrow>
-                <h2 className="text-2xl font-medium tracking-tight text-fg">
-                  Common questions.
-                </h2>
-                <p className="text-sm text-fg-secondary leading-relaxed">
-                  Still unsure which path fits? Book a free 30-minute
-                  discovery call — we&apos;ll tell you honestly.
-                </p>
+                <Eyebrow>{pr.faq.eyebrow}</Eyebrow>
+                <h2 className="text-2xl font-medium tracking-tight text-fg">{pr.faq.heading}</h2>
+                <p className="text-sm text-fg-secondary leading-relaxed">{pr.faq.subheading}</p>
                 <div className="mt-4">
-                  <Button href="/contact" size="sm" variant="secondary">
-                    Book a call
-                  </Button>
+                  <Button href="/contact" size="sm" variant="secondary">{pr.faq.cta}</Button>
                 </div>
               </div>
             </Reveal>
 
             <div className="flex flex-col gap-0">
-              {faq.map((item, i) => (
-                <Reveal key={item.q} delay={i * 0.05}>
+              {pr.faq.items.map((item, i) => (
+                <Reveal key={i} delay={i * 0.05}>
                   <div className="border-t border-border py-6 last:border-b">
                     <p className="text-sm font-medium text-fg mb-2">{item.q}</p>
                     <p className="text-sm text-fg-secondary leading-relaxed">{item.a}</p>
@@ -421,22 +248,12 @@ export default function PricingPage() {
           <Reveal>
             <div className="flex flex-col gap-6 rounded-xl border border-border bg-bg-elevated p-8 md:p-12 md:flex-row md:items-center md:justify-between">
               <div className="flex flex-col gap-2 max-w-[46ch]">
-                <h2 className="text-2xl font-medium tracking-tight text-fg">
-                  Not sure yet?
-                </h2>
-                <p className="text-fg-secondary">
-                  Start free on the platform, or book a 30-minute call with
-                  the agency. No pitch, no pressure — just an honest
-                  conversation about what makes sense.
-                </p>
+                <h2 className="text-2xl font-medium tracking-tight text-fg">{pr.cta.heading}</h2>
+                <p className="text-fg-secondary">{pr.cta.p}</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button href="/waitlist" size="lg">
-                  Try the platform free
-                </Button>
-                <Button href="/contact" size="lg" variant="secondary">
-                  Talk to the agency
-                </Button>
+                <Button href="/waitlist" size="lg">{pr.cta.cta1}</Button>
+                <Button href="/contact" size="lg" variant="secondary">{pr.cta.cta2}</Button>
               </div>
             </div>
           </Reveal>
@@ -448,8 +265,8 @@ export default function PricingPage() {
 
 /* ── Sub-components ─────────────────────────────────────────────── */
 
-type PlatformPlan = (typeof platformPlans)[number];
-type AgencyTier = (typeof agencyTiers)[number];
+type PlatformPlan = ReturnType<typeof t>["pricing"]["platformSection"]["plans"][number];
+type AgencyTier = ReturnType<typeof t>["pricing"]["agencySection"]["tiers"][number];
 
 function PlanHeader({ plan }: { plan: PlatformPlan }) {
   return (
@@ -482,7 +299,7 @@ function AgencyHeader({ tier }: { tier: AgencyTier }) {
   );
 }
 
-function PlanFeatures({ items }: { items: string[] }) {
+function PlanFeatures({ items }: { items: readonly string[] }) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((item) => (

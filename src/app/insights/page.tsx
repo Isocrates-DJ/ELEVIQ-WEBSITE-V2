@@ -5,6 +5,8 @@ import { Container } from "@/components/layout/container";
 import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { articles } from "@/lib/articles";
+import { getLocale } from "@/lib/locale";
+import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -14,7 +16,11 @@ export const metadata: Metadata = {
 
 const categories = [...new Set(articles.map((a) => a.category))];
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const locale = await getLocale();
+  const tr = t(locale);
+  const ins = tr.insights;
+
   const [featured, ...rest] = articles;
 
   return (
@@ -24,18 +30,16 @@ export default function InsightsPage() {
         <Container>
           <div className="flex flex-col gap-8 max-w-[58ch]">
             <Reveal>
-              <Eyebrow>Insights</Eyebrow>
+              <Eyebrow>{ins.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={0.05}>
               <h1 className="text-4xl font-medium tracking-tighter text-fg md:text-5xl">
-                Thinking out loud.
+                {ins.headline}
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-base text-fg-secondary leading-relaxed">
-                Practical writing on AI, growth strategy, and building a
-                business that compounds. No recycled advice — only what
-                we&apos;ve tested in real client work.
+                {ins.subheadline}
               </p>
             </Reveal>
           </div>
@@ -62,9 +66,7 @@ export default function InsightsPage() {
                   <h2 className="text-2xl font-medium tracking-tight text-fg group-hover:text-fg transition-colors md:text-3xl">
                     {featured.title}
                   </h2>
-                  <p className="text-sm text-fg-secondary leading-relaxed">
-                    {featured.excerpt}
-                  </p>
+                  <p className="text-sm text-fg-secondary leading-relaxed">{featured.excerpt}</p>
                 </div>
                 <div className="self-center text-2xl text-fg-subtle group-hover:text-fg-secondary transition-colors md:text-3xl">
                   →
@@ -104,13 +106,11 @@ export default function InsightsPage() {
                     <h2 className="text-lg font-medium tracking-tight text-fg group-hover:text-fg transition-colors">
                       {article.title}
                     </h2>
-                    <p className="flex-1 text-sm text-fg-secondary leading-relaxed">
-                      {article.excerpt}
-                    </p>
+                    <p className="flex-1 text-sm text-fg-secondary leading-relaxed">{article.excerpt}</p>
                     <div className="flex items-center justify-between border-t border-border pt-4 mt-auto">
                       <span className="text-xs text-fg-muted">{article.date}</span>
                       <span className="text-sm text-fg-subtle group-hover:text-fg-secondary transition-colors">
-                        Read →
+                        {ins.readCta}
                       </span>
                     </div>
                   </Link>
@@ -127,7 +127,7 @@ export default function InsightsPage() {
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs uppercase tracking-[0.15em] text-fg-subtle mr-2">
-                Topics
+                {ins.topics}
               </span>
               {categories.map((cat) => (
                 <span

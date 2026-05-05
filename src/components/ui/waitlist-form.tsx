@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { useLocale } from "@/components/LocaleProvider";
 
 const inputClass = cn(
   "h-11 w-full rounded-md border border-border bg-bg-elevated px-4 text-sm text-fg",
@@ -13,6 +14,9 @@ const inputClass = cn(
 const labelClass = "font-mono text-xs uppercase tracking-[0.14em] text-fg-muted";
 
 export function WaitlistForm() {
+  const { tr } = useLocale();
+  const f = tr.waitlistForm;
+
   const [form, setForm] = useState({ name: "", email: "", challenge: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -46,15 +50,12 @@ export function WaitlistForm() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-            You&apos;re on the list
+            {f.successBadge}
           </p>
         </div>
-        <p className="text-lg font-medium tracking-tight text-fg">
-          We&apos;ll reach out as soon as access opens.
-        </p>
+        <p className="text-lg font-medium tracking-tight text-fg">{f.successHeading}</p>
         <p className="text-sm text-fg-secondary">
-          Early access goes to the waitlist in order. You&apos;ll receive a
-          confirmation at <span className="text-fg">{form.email}</span>.
+          {f.successP} <span className="text-fg">{form.email}</span>.
         </p>
       </div>
     );
@@ -65,12 +66,12 @@ export function WaitlistForm() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="wl-name" className={labelClass}>
-            Name
+            {f.name}
           </label>
           <input
             id="wl-name"
             type="text"
-            placeholder="Julian Peters"
+            placeholder={f.namePlaceholder}
             value={form.name}
             onChange={set("name")}
             className={inputClass}
@@ -78,12 +79,12 @@ export function WaitlistForm() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="wl-email" className={labelClass}>
-            Email <span className="text-accent">*</span>
+            {f.email} <span className="text-accent">*</span>
           </label>
           <input
             id="wl-email"
             type="email"
-            placeholder="julian@company.com"
+            placeholder={f.emailPlaceholder}
             value={form.email}
             onChange={set("email")}
             required
@@ -94,11 +95,11 @@ export function WaitlistForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="wl-challenge" className={labelClass}>
-          What&apos;s your biggest marketing challenge right now?
+          {f.challengeLabel}
         </label>
         <textarea
           id="wl-challenge"
-          placeholder="We struggle to generate consistent leads from LinkedIn. Our content doesn't convert…"
+          placeholder={f.challengePlaceholder}
           value={form.challenge}
           onChange={set("challenge")}
           rows={3}
@@ -117,16 +118,14 @@ export function WaitlistForm() {
           "disabled:opacity-50 disabled:pointer-events-none",
         )}
       >
-        {status === "loading" ? "Joining…" : "Join the waitlist"}
+        {status === "loading" ? f.submitting : f.submitButton}
       </button>
 
-      <p className="text-xs text-fg-subtle">
-        Free forever · No credit card required · Early access in order of signup
-      </p>
+      <p className="text-xs text-fg-subtle">{f.fineprint}</p>
 
       {status === "error" && (
         <p className="text-sm text-red-400">
-          Something went wrong. Email us at{" "}
+          {f.error}{" "}
           <a href="mailto:inquiries@elvq.net" className="underline">
             inquiries@elvq.net
           </a>

@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useLocale } from "@/components/LocaleProvider";
 
 // ── WordsPullUp ──────────────────────────────────────────────────────────────
 interface WordsPullUpProps {
@@ -172,15 +173,8 @@ function ConnectionCanvas() {
 }
 
 // ── EleviqHero ───────────────────────────────────────────────────────────────
-// Layers (back → front):
-//   1. Wave-landscape canvas (AnimatedBackground, position:fixed, z-index:-10)
-//      — perspective amber terrain; visible through the transparent card
-//   2. ConnectionCanvas — 5 agent nodes, 10 amber data-pulse edges
-//   3. Grain overlay    — analogue depth
-//   4. Edge gradients   — readability
-//   5. Localised amber orbs — hero-specific warmth
-//   6. Content          — badge, headline, copy, CTAs
 export function EleviqHero() {
+  const { tr } = useLocale();
   return (
     <section className="w-full px-3 pb-3 md:px-4 md:pb-4">
       <div
@@ -224,11 +218,11 @@ export function EleviqHero() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-secondary">
-                Web App
+                {tr.hero.badge}
               </span>
               <span className="h-3 w-px bg-border-strong" aria-hidden />
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                Coming soon
+                {tr.hero.badgeSoon}
               </span>
             </div>
           </motion.div>
@@ -243,13 +237,13 @@ export function EleviqHero() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="font-mono text-xs uppercase tracking-[0.18em] text-fg-muted"
             >
-              Smart Systems. Real Impact.
+              {tr.hero.eyebrow}
             </motion.p>
 
             {/* Display headline */}
             <h1 className="max-w-4xl text-balance font-medium tracking-tightest text-fg [font-size:clamp(2rem,4.8vw,4.75rem)] [line-height:1.05]">
               <WordsPullUp
-                text="The only AI workspace that remembers your business."
+                text={tr.hero.headline}
                 delay={0.15}
               />
             </h1>
@@ -262,8 +256,7 @@ export function EleviqHero() {
                 transition={{ duration: 0.65, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-md text-base text-fg-secondary"
               >
-                Specialist agents that read your profile and recent decisions
-                before every answer. Sharper in month six than in month one.
+                {tr.hero.subheadline}
               </motion.p>
 
               <motion.div
@@ -272,9 +265,9 @@ export function EleviqHero() {
                 transition={{ duration: 0.65, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="flex shrink-0 flex-wrap items-center gap-2.5"
               >
-                <Button href="/waitlist" size="lg">Join waitlist</Button>
+                <Button href="/waitlist" size="lg">{tr.hero.ctaPrimary}</Button>
                 <Button href="#how-it-works" size="lg" variant="secondary">
-                  See how it works
+                  {tr.hero.ctaSecondary}
                 </Button>
               </motion.div>
             </div>
@@ -286,7 +279,7 @@ export function EleviqHero() {
               transition={{ duration: 0.8, delay: 0.85 }}
               className="text-sm text-fg-subtle"
             >
-              Free forever · No credit card required · Five specialist agents
+              {tr.hero.fineprint}
             </motion.p>
           </div>
         </div>

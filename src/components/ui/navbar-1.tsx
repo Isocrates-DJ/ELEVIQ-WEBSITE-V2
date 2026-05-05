@@ -7,19 +7,22 @@ import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-
-const navLinks = [
-  { label: "Platform", href: "/platform" },
-  { label: "Agency", href: "/agency" },
-  { label: "Roadmap", href: "/roadmap" },
-  { label: "Insights", href: "/insights" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Contact", href: "/contact" },
-]
+import { useLocale } from "@/components/LocaleProvider"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 const Navbar1 = () => {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const { tr } = useLocale()
+
+  const navLinks = [
+    { label: tr.nav.platform, href: "/platform" },
+    { label: tr.nav.agency, href: "/agency" },
+    { label: tr.nav.roadmap, href: "/roadmap" },
+    { label: tr.nav.insights, href: "/insights" },
+    { label: tr.nav.pricing, href: "/pricing" },
+    { label: tr.nav.contact, href: "/contact" },
+  ]
 
   const toggleMenu = () => setIsOpen(!isOpen)
 
@@ -58,7 +61,7 @@ const Navbar1 = () => {
         <nav className="hidden md:flex items-center space-x-7" aria-label="Main">
           {navLinks.map((item) => (
             <motion.div
-              key={item.label}
+              key={item.href}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
@@ -78,20 +81,22 @@ const Navbar1 = () => {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop right side: language switcher + CTA */}
         <motion.div
-          className="hidden md:block"
+          className="hidden md:flex items-center gap-3"
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
-          whileHover={{ scale: 1.05 }}
         >
-          <Link
-            href="/waitlist"
-            className="inline-flex items-center justify-center px-4 py-1.5 text-sm text-bg bg-accent hover:bg-accent-hover rounded-full font-medium transition-colors"
-          >
-            Join waitlist
-          </Link>
+          <LanguageSwitcher />
+          <motion.div whileHover={{ scale: 1.05 }}>
+            <Link
+              href="/waitlist"
+              className="inline-flex items-center justify-center px-4 py-1.5 text-sm text-bg bg-accent hover:bg-accent-hover rounded-full font-medium transition-colors"
+            >
+              {tr.nav.joinWaitlist}
+            </Link>
+          </motion.div>
         </motion.div>
 
         {/* Mobile Menu Button */}
@@ -131,7 +136,7 @@ const Navbar1 = () => {
             <div className="flex flex-col space-y-6">
               {navLinks.map((item, i) => (
                 <motion.div
-                  key={item.label}
+                  key={item.href}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.08 + 0.1 }}
@@ -152,14 +157,15 @@ const Navbar1 = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 exit={{ opacity: 0, y: 20 }}
-                className="pt-4 border-t border-border"
+                className="pt-4 border-t border-border flex flex-col gap-4"
               >
+                <LanguageSwitcher />
                 <Link
                   href="/waitlist"
                   className="inline-flex items-center justify-center w-full px-5 py-3 text-base text-bg bg-accent hover:bg-accent-hover rounded-full font-medium transition-colors"
                   onClick={toggleMenu}
                 >
-                  Join waitlist
+                  {tr.nav.joinWaitlist}
                 </Link>
               </motion.div>
             </div>

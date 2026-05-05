@@ -2,15 +2,12 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-
-const tiers = [
-  { value: "start", label: "Start — €499/mo" },
-  { value: "grow", label: "Grow — €999/mo" },
-  { value: "scale", label: "Scale — €2,250+/mo" },
-  { value: "unsure", label: "Not sure yet" },
-];
+import { useLocale } from "@/components/LocaleProvider";
 
 export function ContactForm() {
+  const { tr } = useLocale();
+  const f = tr.contactForm;
+
   const [form, setForm] = useState({
     name: "",
     company: "",
@@ -57,23 +54,19 @@ export function ContactForm() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-            Request received
+            {f.successBadge}
           </p>
         </div>
-        <p className="text-lg font-medium tracking-tight text-fg">
-          We&apos;ll respond within one business day.
-        </p>
+        <p className="text-lg font-medium tracking-tight text-fg">{f.successHeading}</p>
         <p className="text-sm text-fg-secondary">
-          You&apos;ll hear from us at{" "}
-          <span className="text-fg">{form.email}</span>. If you&apos;d
-          prefer a faster response, email us directly at{" "}
+          {f.successP.replace("{email}", "")}{" "}
+          <span className="text-fg">{form.email}</span>. {" "}
           <a
             href="mailto:inquiries@elvq.net"
             className="text-fg underline underline-offset-4 hover:text-fg-secondary"
           >
             inquiries@elvq.net
           </a>
-          .
         </p>
       </div>
     );
@@ -84,12 +77,12 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="cf-name" className={labelClass}>
-            Name <span className="text-accent">*</span>
+            {f.name} <span className="text-accent">*</span>
           </label>
           <input
             id="cf-name"
             type="text"
-            placeholder="Julian Peters"
+            placeholder={f.namePlaceholder}
             value={form.name}
             onChange={set("name")}
             required
@@ -98,12 +91,12 @@ export function ContactForm() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="cf-company" className={labelClass}>
-            Company
+            {f.company}
           </label>
           <input
             id="cf-company"
             type="text"
-            placeholder="Eleviq BV"
+            placeholder={f.companyPlaceholder}
             value={form.company}
             onChange={set("company")}
             className={inputClass}
@@ -113,12 +106,12 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="cf-email" className={labelClass}>
-          Email <span className="text-accent">*</span>
+          {f.email} <span className="text-accent">*</span>
         </label>
         <input
           id="cf-email"
           type="email"
-          placeholder="julian@eleviq.nl"
+          placeholder={f.emailPlaceholder}
           value={form.email}
           onChange={set("email")}
           required
@@ -128,7 +121,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="cf-tier" className={labelClass}>
-          Retainer you&apos;re considering
+          {f.tierLabel}
         </label>
         <select
           id="cf-tier"
@@ -136,10 +129,10 @@ export function ContactForm() {
           onChange={set("tier")}
           className={cn(inputClass, "cursor-pointer appearance-none")}
         >
-          <option value="">Select a tier…</option>
-          {tiers.map((t) => (
-            <option key={t.value} value={t.value}>
-              {t.label}
+          <option value="">{f.tierPlaceholder}</option>
+          {f.tierOptions.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
             </option>
           ))}
         </select>
@@ -147,20 +140,16 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="cf-challenge" className={labelClass}>
-          What&apos;s your biggest growth challenge right now?{" "}
-          <span className="text-accent">*</span>
+          {f.challengeLabel} <span className="text-accent">*</span>
         </label>
         <textarea
           id="cf-challenge"
-          placeholder="We're struggling to generate consistent leads from LinkedIn. We've tried…"
+          placeholder={f.challengePlaceholder}
           value={form.challenge}
           onChange={set("challenge")}
           required
           rows={4}
-          className={cn(
-            inputClass,
-            "h-auto resize-none py-3 leading-relaxed",
-          )}
+          className={cn(inputClass, "h-auto resize-none py-3 leading-relaxed")}
         />
       </div>
 
@@ -174,17 +163,14 @@ export function ContactForm() {
           "disabled:opacity-50 disabled:pointer-events-none",
         )}
       >
-        {status === "loading" ? "Sending…" : "Request a discovery call"}
+        {status === "loading" ? f.submitting : f.submitButton}
       </button>
 
-      <p className="text-xs text-fg-subtle">
-        We respond within one business day. No sales pressure — just a
-        diagnosis of whether we&apos;re the right fit.
-      </p>
+      <p className="text-xs text-fg-subtle">{f.fineprint}</p>
 
       {status === "error" && (
         <p className="text-sm text-red-400">
-          Something went wrong. Email us directly at{" "}
+          {f.error}{" "}
           <a href="mailto:inquiries@elvq.net" className="underline">
             inquiries@elvq.net
           </a>

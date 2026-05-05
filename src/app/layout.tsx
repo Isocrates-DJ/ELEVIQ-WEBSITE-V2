@@ -5,6 +5,8 @@ import { Navbar1 } from "@/components/ui/navbar-1";
 import { Footer } from "@/components/layout/footer";
 import { AnimatedBackground } from "@/components/ui/animated-background";
 import { AnnouncementBar } from "@/components/ui/announcement-bar";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { getLocale } from "@/lib/locale";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,23 +44,27 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${GeistSans.variable} ${GeistMono.variable} dark`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col">
-        <AnimatedBackground />
-        <AnnouncementBar />
-        <Navbar1 />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <LocaleProvider locale={locale}>
+          <AnimatedBackground />
+          <AnnouncementBar />
+          <Navbar1 />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );

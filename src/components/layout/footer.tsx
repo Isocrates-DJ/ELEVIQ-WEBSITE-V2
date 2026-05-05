@@ -2,25 +2,30 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { SocialLinks } from "@/components/ui/social-icons";
+import { getLocale } from "@/lib/locale";
+import { t } from "@/lib/i18n";
 
-const footerLinks = {
-  Product: [
-    { label: "Platform", href: "/platform" },
-    { label: "Agents", href: "/platform#agents" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Roadmap", href: "/roadmap" },
-  ],
-  Company: [
-    { label: "About", href: "/about" },
-    { label: "Agency", href: "/agency" },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
-  ],
-};
+export async function Footer() {
+  const locale = await getLocale();
+  const tr = t(locale);
 
-export function Footer() {
+  const footerLinks = {
+    [tr.footer.product]: [
+      { label: tr.nav.platform, href: "/platform" },
+      { label: "Agents", href: "/platform#agents" },
+      { label: tr.nav.pricing, href: "/pricing" },
+      { label: tr.nav.roadmap, href: "/roadmap" },
+    ],
+    [tr.footer.company]: [
+      { label: tr.footer.links.about, href: "/about" },
+      { label: tr.footer.links.agency, href: "/agency" },
+      { label: tr.footer.links.insights, href: "/insights" },
+      { label: tr.footer.links.contact, href: "/contact" },
+      { label: tr.footer.links.privacy, href: "/privacy" },
+      { label: tr.footer.links.terms, href: "/terms" },
+    ],
+  };
+
   return (
     <footer className="border-t border-border bg-bg">
       <Container>
@@ -38,12 +43,11 @@ export function Footer() {
                 />
               </Link>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
-                Smart Systems. Real Impact.
+                {tr.footer.tagline}
               </p>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-fg-muted">
-              Expert agents, persistent memory, and real strategic outcomes.
-              Free to start.
+              {tr.footer.description}
             </p>
           </div>
 
@@ -55,7 +59,7 @@ export function Footer() {
               </p>
               <ul className="mt-4 space-y-3">
                 {links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href}>
                     <Link
                       href={link.href}
                       className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg-secondary"
@@ -72,7 +76,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-border py-6 sm:flex-row sm:items-center">
           <p className="text-xs text-fg-subtle">
-            © {new Date().getFullYear()} ELVQ. All rights reserved.
+            © {new Date().getFullYear()} ELVQ. {tr.footer.copyright}
           </p>
           <SocialLinks />
         </div>
