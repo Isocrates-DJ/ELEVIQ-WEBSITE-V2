@@ -1,12 +1,40 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { EleviqHero } from "@/components/ui/prisma-hero";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+} from "@/lib/seo/schemas";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo/site";
 import { cn } from "@/lib/cn";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: `${SITE_NAME} — AI workspace that remembers your business`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    type: "website",
+  },
+  twitter: {
+    title: `${SITE_NAME} — AI workspace that remembers your business`,
+    description: SITE_DESCRIPTION,
+  },
+};
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -15,6 +43,17 @@ export default async function HomePage() {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          organizationSchema,
+          websiteSchema,
+          webPageSchema({
+            url: SITE_URL,
+            name: `${SITE_NAME} — ${SITE_TAGLINE}`,
+            description: SITE_DESCRIPTION,
+          }),
+        ]}
+      />
       {/* ─── Hero ─── */}
       <EleviqHero />
 

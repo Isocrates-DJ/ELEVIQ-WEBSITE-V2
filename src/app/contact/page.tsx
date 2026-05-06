@@ -5,13 +5,29 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { ContactForm } from "@/components/ui/contact-form";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
+const CONTACT_DESCRIPTION =
+  "30 minutes. No pitch deck. A direct diagnosis of where your growth is stuck and whether Eleviq Agency is the right fit.";
+
 export const metadata: Metadata = {
-  title: "Book a Discovery Call",
-  description:
-    "30 minutes. No pitch deck. A direct diagnosis of where your growth is stuck and whether Eleviq Agency is the right fit.",
+  title: "Book a discovery call",
+  description: CONTACT_DESCRIPTION,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Book a discovery call · ELVQ",
+    description: CONTACT_DESCRIPTION,
+    url: absoluteUrl("/contact"),
+    type: "website",
+  },
+  twitter: {
+    title: "Book a discovery call · ELVQ",
+    description: CONTACT_DESCRIPTION,
+  },
 };
 
 export default async function ContactPage() {
@@ -21,6 +37,12 @@ export default async function ContactPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

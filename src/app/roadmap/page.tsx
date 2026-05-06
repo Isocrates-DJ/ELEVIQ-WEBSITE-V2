@@ -5,6 +5,9 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
@@ -15,10 +18,23 @@ const cardBorder = {
   animationSpeed: 9,
 } as const;
 
+const ROADMAP_DESCRIPTION =
+  "What ELVQ has shipped, what's coming in V1, and where the platform is going. Built in public.";
+
 export const metadata: Metadata = {
-  title: "Roadmap",
-  description:
-    "What ELVQ has shipped, what's coming in V1, and where the platform is going. Built in public.",
+  title: "Roadmap — what's shipped and what's next",
+  description: ROADMAP_DESCRIPTION,
+  alternates: { canonical: "/roadmap" },
+  openGraph: {
+    title: "Roadmap · ELVQ",
+    description: ROADMAP_DESCRIPTION,
+    url: absoluteUrl("/roadmap"),
+    type: "website",
+  },
+  twitter: {
+    title: "Roadmap · ELVQ",
+    description: ROADMAP_DESCRIPTION,
+  },
 };
 
 export default async function RoadmapPage() {
@@ -28,6 +44,12 @@ export default async function RoadmapPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Roadmap", path: "/roadmap" },
+        ])}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

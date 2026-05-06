@@ -4,6 +4,9 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { blogPostingSchema, breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { articles, getArticle, getArticleSlugs, type ContentBlock } from "@/lib/articles";
 
 interface Props {
@@ -17,10 +20,36 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getArticle(params.slug);
   if (!article) return {};
+
+  const url = absoluteUrl(`/insights/${article.slug}`);
+  const publishedIso = parseDateOrNow(article.date);
+
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: { canonical: `/insights/${article.slug}` },
+    authors: [{ name: article.author }],
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+      url,
+      publishedTime: publishedIso,
+      modifiedTime: publishedIso,
+      authors: [article.author],
+      section: article.category,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+    },
   };
+}
+
+function parseDateOrNow(input: string): string {
+  const parsed = new Date(input);
+  return Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
 }
 
 export default function ArticlePage({ params }: Props) {
@@ -32,6 +61,23 @@ export default function ArticlePage({ params }: Props) {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          blogPostingSchema({
+            slug: article.slug,
+            title: article.title,
+            excerpt: article.excerpt,
+            category: article.category,
+            date: article.date,
+            author: article.author,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+            { name: article.title, path: `/insights/${article.slug}` },
+          ]),
+        ]}
+      />
       {/* ─── Article header ─── */}
       <section className="pt-16 pb-10 md:pt-24 md:pb-12">
         <Container>

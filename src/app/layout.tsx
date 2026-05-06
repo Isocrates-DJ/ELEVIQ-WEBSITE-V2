@@ -7,41 +7,84 @@ import { AnimatedBackground } from "@/components/ui/animated-background";
 import { AnnouncementBar } from "@/components/ui/announcement-bar";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getLocale } from "@/lib/locale";
+import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/seo/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elvq.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "ELVQ — Smart Systems. Real Impact.",
-    template: "%s · ELVQ",
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "The only AI workspace that remembers your business. Specialist agents that read your profile and recent decisions before every answer.",
-  applicationName: "ELVQ",
-  authors: [{ name: "ELVQ" }],
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  keywords: [
+    "AI workspace",
+    "AI agents for SMEs",
+    "specialist AI agents",
+    "cross-agent memory",
+    "AI for consultants",
+    "AI for solo founders",
+    "Dutch AI agency",
+    "AI strategy platform",
+    "AI workspace Netherlands",
+    "fractional CMO alternative",
+    "Eleviq",
+    "ELVQ",
+  ],
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/",
+      "nl-NL": "/",
+      "x-default": "/",
+    },
+  },
   openGraph: {
     type: "website",
-    siteName: "ELVQ",
-    title: "ELVQ — Smart Systems. Real Impact.",
-    description:
-      "The only AI workspace that remembers your business. Specialist agents that read your profile and recent decisions before every answer.",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    locale: "en_US",
+    alternateLocale: ["nl_NL"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ELVQ — Smart Systems. Real Impact.",
-    description:
-      "The only AI workspace that remembers your business.",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  category: "technology",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0A0A0B" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
+  ],
   width: "device-width",
   initialScale: 1,
+  colorScheme: "dark",
 };
 
 export default async function RootLayout({

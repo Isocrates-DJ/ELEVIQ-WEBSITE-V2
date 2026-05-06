@@ -5,6 +5,12 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  breadcrumbSchema,
+  softwareApplicationSchema,
+} from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
@@ -16,10 +22,23 @@ const cardBorder = {
   animationSpeed: 9,
 } as const;
 
+const PLATFORM_DESCRIPTION =
+  "The only AI workspace that remembers your business. Five specialist agents — Strategy, Content, Marketing, Research, Tech — built for NL founders.";
+
 export const metadata: Metadata = {
-  title: "Platform",
-  description:
-    "The only AI workspace that remembers your business. Five specialist agents — Strategy, Content, Marketing, Research, Tech — built for NL founders.",
+  title: "AI workspace with cross-agent memory",
+  description: PLATFORM_DESCRIPTION,
+  alternates: { canonical: "/platform" },
+  openGraph: {
+    title: "AI workspace with cross-agent memory · ELVQ",
+    description: PLATFORM_DESCRIPTION,
+    url: absoluteUrl("/platform"),
+    type: "website",
+  },
+  twitter: {
+    title: "AI workspace with cross-agent memory · ELVQ",
+    description: PLATFORM_DESCRIPTION,
+  },
 };
 
 export default async function PlatformPage() {
@@ -29,6 +48,23 @@ export default async function PlatformPage() {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          softwareApplicationSchema({
+            url: absoluteUrl("/platform"),
+            description: PLATFORM_DESCRIPTION,
+            tiers: [
+              { name: "Free", priceEur: 0, anchor: absoluteUrl("/pricing#free") },
+              { name: "Pro", priceEur: 29, anchor: absoluteUrl("/pricing#pro") },
+              { name: "Studio", priceEur: 99, anchor: absoluteUrl("/pricing#studio") },
+            ],
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Platform", path: "/platform" },
+          ]),
+        ]}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

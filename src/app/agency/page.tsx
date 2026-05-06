@@ -5,6 +5,9 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
@@ -16,10 +19,23 @@ const cardBorder = {
   animationSpeed: 9,
 } as const;
 
+const AGENCY_DESCRIPTION =
+  "Done-for-you growth execution for NL founders, consultants, and coaches. Three retainer tiers. Powered by the Eleviq platform.";
+
 export const metadata: Metadata = {
-  title: "Agency",
-  description:
-    "Done-for-you growth execution for NL founders, consultants, and coaches. Three retainer tiers. Powered by the Eleviq platform.",
+  title: "Growth agency for Dutch SMEs and consultants",
+  description: AGENCY_DESCRIPTION,
+  alternates: { canonical: "/agency" },
+  openGraph: {
+    title: "Growth agency for Dutch SMEs · ELVQ",
+    description: AGENCY_DESCRIPTION,
+    url: absoluteUrl("/agency"),
+    type: "website",
+  },
+  twitter: {
+    title: "Growth agency for Dutch SMEs · ELVQ",
+    description: AGENCY_DESCRIPTION,
+  },
 };
 
 export default async function AgencyPage() {
@@ -29,6 +45,22 @@ export default async function AgencyPage() {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          serviceSchema({
+            url: absoluteUrl("/agency"),
+            name: "Eleviq Growth Agency",
+            description: AGENCY_DESCRIPTION,
+            serviceType: "Marketing strategy and AI implementation",
+            minPriceEur: 499,
+            maxPriceEur: 2250,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Agency", path: "/agency" },
+          ]),
+        ]}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

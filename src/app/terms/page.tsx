@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "The terms governing your use of the Eleviq platform and services, under Dutch and EU law.",
+  alternates: { canonical: "/terms" },
+  robots: { index: true, follow: true },
 };
 
 const LAST_UPDATED = "27 April 2026";

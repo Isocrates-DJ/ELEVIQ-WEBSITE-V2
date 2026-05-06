@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Eleviq collects, uses, and protects your personal data — in compliance with GDPR and Dutch law.",
+  alternates: { canonical: "/privacy" },
+  robots: { index: true, follow: true },
 };
 
 const LAST_UPDATED = "27 April 2026";

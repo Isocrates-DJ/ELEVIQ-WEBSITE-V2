@@ -5,13 +5,39 @@ import { Container } from "@/components/layout/container";
 import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { SITE_URL, absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
+const ABOUT_DESCRIPTION =
+  "ELVQ is built by a growth practitioner who ran out of patience with AI tools that forget who you are. Here's the full story.";
+
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "ELVQ is built by a growth practitioner who ran out of patience with AI tools that forget who you are. Here's the full story.",
+  title: "About — built by a growth practitioner, not a chatbot wrapper",
+  description: ABOUT_DESCRIPTION,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About · ELVQ",
+    description: ABOUT_DESCRIPTION,
+    url: absoluteUrl("/about"),
+    type: "profile",
+  },
+  twitter: {
+    title: "About · ELVQ",
+    description: ABOUT_DESCRIPTION,
+  },
+};
+
+const founderSchema = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/about#julian`,
+  name: "Julian Peters",
+  url: absoluteUrl("/about"),
+  jobTitle: "Founder",
+  worksFor: { "@id": `${SITE_URL}/#organization` },
+  sameAs: ["https://www.linkedin.com/in/julianpeters"],
 };
 
 export default async function AboutPage() {
@@ -21,6 +47,15 @@ export default async function AboutPage() {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          founderSchema,
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

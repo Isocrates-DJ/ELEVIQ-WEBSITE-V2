@@ -4,13 +4,29 @@ import { Container } from "@/components/layout/container";
 import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { WaitlistForm } from "@/components/ui/waitlist-form";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
+const WAITLIST_DESCRIPTION =
+  "Be first into the only AI workspace that remembers your business. Specialist agents built for NL founders, coaches, and consultants.";
+
 export const metadata: Metadata = {
-  title: "Join the Waitlist",
-  description:
-    "Be first into the only AI workspace that remembers your business. Specialist agents built for NL founders, coaches, and consultants.",
+  title: "Join the waitlist",
+  description: WAITLIST_DESCRIPTION,
+  alternates: { canonical: "/waitlist" },
+  openGraph: {
+    title: "Join the waitlist · ELVQ",
+    description: WAITLIST_DESCRIPTION,
+    url: absoluteUrl("/waitlist"),
+    type: "website",
+  },
+  twitter: {
+    title: "Join the waitlist · ELVQ",
+    description: WAITLIST_DESCRIPTION,
+  },
 };
 
 export default async function WaitlistPage() {
@@ -20,6 +36,12 @@ export default async function WaitlistPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Waitlist", path: "/waitlist" },
+        ])}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

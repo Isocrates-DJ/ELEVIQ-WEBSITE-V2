@@ -6,13 +6,29 @@ import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
 import { Button } from "@/components/ui/button";
 import { BorderRotate } from "@/components/ui/animated-gradient-border";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
+const PRICING_DESCRIPTION =
+  "Platform plans from €0 — use ELVQ yourself. Agency retainers from €499/mo — let us run your growth. Pick the right fit.";
+
 export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Platform plans from €0 — use ELVQ yourself. Agency retainers from €499/mo — let us run your growth. Pick the right fit.",
+  title: "Pricing — platform from €0, agency from €499/mo",
+  description: PRICING_DESCRIPTION,
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "Pricing · ELVQ",
+    description: PRICING_DESCRIPTION,
+    url: absoluteUrl("/pricing"),
+    type: "website",
+  },
+  twitter: {
+    title: "Pricing · ELVQ",
+    description: PRICING_DESCRIPTION,
+  },
 };
 
 const cardBorder = {
@@ -30,6 +46,12 @@ export default async function PricingPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>

@@ -4,14 +4,30 @@ import { Section } from "@/components/layout/section";
 import { Container } from "@/components/layout/container";
 import { Eyebrow } from "@/components/layout/eyebrow";
 import { Reveal } from "@/components/layout/reveal";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
+import { absoluteUrl } from "@/lib/seo/site";
 import { articles } from "@/lib/articles";
 import { getLocale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
+const INSIGHTS_DESCRIPTION =
+  "Practical thinking on AI, growth strategy, and building a business that compounds. Written by the team running ELVQ.";
+
 export const metadata: Metadata = {
-  title: "Insights",
-  description:
-    "Practical thinking on AI, growth strategy, and building a business that compounds. Written by the team running ELVQ.",
+  title: "Insights — AI, growth strategy, and building businesses that compound",
+  description: INSIGHTS_DESCRIPTION,
+  alternates: { canonical: "/insights" },
+  openGraph: {
+    title: "Insights · ELVQ",
+    description: INSIGHTS_DESCRIPTION,
+    url: absoluteUrl("/insights"),
+    type: "website",
+  },
+  twitter: {
+    title: "Insights · ELVQ",
+    description: INSIGHTS_DESCRIPTION,
+  },
 };
 
 const categories = [...new Set(articles.map((a) => a.category))];
@@ -25,6 +41,12 @@ export default async function InsightsPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+        ])}
+      />
       {/* ─── Hero ─── */}
       <Section size="hero">
         <Container>
